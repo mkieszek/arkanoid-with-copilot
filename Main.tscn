@@ -1,0 +1,75 @@
+[gd_scene load_steps=6 format=3 uid="uid://d2xk7l8mrpxgd"]
+
+[ext_resource type="Script" path="res://Main.gd" id="1_0xjnx"]
+[ext_resource type="PackedScene" uid="uid://4s8x6mjy5a4j" path="res://Ball.tscn" id="2_1q8mx"]
+[ext_resource type="PackedScene" uid="uid://bylng5k8qvy5s" path="res://Paddle.tscn" id="3_2n7ny"]
+[ext_resource type="PackedScene" uid="uid://bjlywgp7c5u4q" path="res://Brick.tscn" id="4_3o8oz"]
+
+[sub_resource type="Theme" id="Theme_1"]
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_0xjnx")
+brick_scene = ExtResource("4_3o8oz")
+
+[node name="Ball" parent="." instance=ExtResource("2_1q8mx")]
+
+[node name="Paddle" parent="." instance=ExtResource("3_2n7ny")]
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="ScoreLabel" type="Label" parent="UI"]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -40.0
+offset_right = 200.0
+offset_bottom = -20.0
+theme = SubResource("Theme_1")
+text = "Score: 0"
+theme_override_font_sizes/font_size = 16
+
+[node name="LivesLabel" type="Label" parent="UI"]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -120.0
+offset_top = -40.0
+offset_right = -20.0
+offset_bottom = -20.0
+theme = SubResource("Theme_1")
+text = "Lives: 3"
+theme_override_font_sizes/font_size = 16
+
+[node name="GameOverLabel" type="Label" parent="UI"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -50.0
+offset_right = 100.0
+offset_bottom = -10.0
+theme = SubResource("Theme_1")
+text = "GAME OVER!"
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+vertical_alignment = 1
+visible = false
+
+[node name="RestartButton" type="Button" parent="UI"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -50.0
+offset_top = 10.0
+offset_right = 50.0
+offset_bottom = 40.0
+theme = SubResource("Theme_1")
+text = "Restart"
+visible = false
